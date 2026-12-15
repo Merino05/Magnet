@@ -1,0 +1,56 @@
+@import "tailwindcss";
+:root {
+  --graphite:#18181c;
+  --brand: #6c5bcb;
+  --button:#FF5B1F;
+  --surface: #fff;
+  --card: #fff;
+  --soft: #f4f2fd;
+  --fg: #252a3a;
+  --ink: #6b7b8b;
+  --line: #ecebf3;
+  --shadow: 0 8px 30px #1b16400f;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --graphite:#18181c;
+  --brand: #8b7be8;
+  --button:#FF5B1F;
+  --surface: #12111a;
+  --card: #1c1a28;
+  --soft: #252236;
+  --fg: #eeecf8;
+  --ink: #a5a3b8;
+  --line: #302d42;
+  --shadow: 0 8px 30px #0006;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-bg:var(--graphite);
+  --color-brand: var(--brand);
+  --color-button: var(--button);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-fg: var(--fg);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --shadow-card: var(--shadow);
+  --font-sans: Vazirmatn, Tahoma, sans-serif;
+}
+body {
+  background: var(--surface);
+  color: var(--fg);
+}
+.rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-block: 0.5rem;
+}
+.rail > * {
+  scroll-snap-align: start;
+  flex: none;
+}
