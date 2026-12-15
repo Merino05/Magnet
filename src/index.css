@@ -14,6 +14,7 @@
 }
 :root[data-theme="dark"] {
   --graphite:#18181c;
+  --on-brand:#fbfaff;   /* در :root[data-theme="dark"] مقدار #15131f */
   --brand: #8b7be8;
   --button:#FF5B1F;
   --surface: #12111a;
@@ -27,6 +28,7 @@
 }
 @theme inline {
   --color-bg:var(--graphite);
+  --color-on-brand: var(--on-brand);
   --color-brand: var(--brand);
   --color-button: var(--button);
   --color-surface: var(--surface);
@@ -54,3 +56,6 @@ body {
   scroll-snap-align: start;
   flex: none;
 }
+html,body{overflow-x:clip}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:.375rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

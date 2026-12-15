@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import Layout from "../components/layout/Layout";
 import ProtectedRoute from "../components/common/ProtectedRoute";
+import About from "../pages/About";
 const Home = lazy(() => import("../pages/Home")),
   Products = lazy(() => import("../pages/Products")),
   Cart = lazy(() => import("../pages/Cart")),
@@ -16,6 +17,7 @@ export default function AppRoutes() {
         <Route path="products" element={<Products />} />
         <Route path="cart" element={<Cart />} />
         <Route path="login" element={<Login />} />
+        <Route path="about" element={<About />} />
         <Route element={<ProtectedRoute />}>
           <Route path="profile" element={<Profile />} />
         </Route>

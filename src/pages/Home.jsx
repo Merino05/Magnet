@@ -208,7 +208,6 @@ console.log("HERO BANNER:", b);           // ← اینجا درست
                   {formatPrice(featured.oldPrice)}
                 </del>
               </p>
-              <ParrotButton onClick={() => add(featured)}>افزودن به سبد خرید</ParrotButton>
               <button
                 onClick={() => add(featured)}
                 className="flex items-center gap-2 rounded-full bg-button px-5 py-2 text-sm font-bold "
