@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import shoe from '../assets/shoes.png';
+
+
 import {
   ArrowLeft,
   Flash,
@@ -20,7 +22,7 @@ import ShoeArt from "../components/home/ShoeArt";
 import LoadingSkeleton from "../components/common/LoadingSkeleton";
 import { formatPrice, formatDate, safeHref } from "../utils/format";
 import ui from "../data/ui";
-import ParrotButton from "../components/home/ParrotButton";
+
 const Title = ({ icon: I, children }) => (
   <div className="mb-3 flex items-center justify-between">
     <h2 className="flex items-center gap-2 text-lg font-black">
@@ -38,12 +40,11 @@ const Title = ({ icon: I, children }) => (
 const Banner = ({ b, className = "" }) => (
   <Link
     to={safeHref(b.link)}
-    className={`relative flex flex-col justify-center overflow-hidden rounded-2xl bg-linear-to-l from-[#3d3276] to-[#8b7be8] p-6 text-white ${className}`}
+    style={{ backgroundImage: `url(${b.imageUrl || shoe})` }}
+    className={`relative flex flex-col justify-center overflow-hidden rounded-2xl bg-cover bg-center p-6 text-white ${className}`}
   >
-    <ShoeArt
-      src={b.imageUrl}
-      className="absolute -bottom-2 left-2 h-3/4 w-1/2 opacity-30"
-    />
+    {/* ماسک بنفش روی عکس */}
+    <div className="absolute inset-0 bg-linear-to-l from-[#3d3276]/90 to-[#8b7be8]/70" />
     <strong className="relative text-lg md:text-xl">{b.title}</strong>
     <span className="relative text-xs opacity-80">{b.subtitle}</span>
     <ArrowLeft size={20} className="relative mt-2" />

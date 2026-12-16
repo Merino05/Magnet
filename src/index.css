@@ -1,8 +1,8 @@
 @import "tailwindcss";
 :root {
-  --graphite:#18181c;
+  --graphite: #18181c;
   --brand: #6c5bcb;
-  --button:#FF5B1F;
+  --button: #ff5b1f;
   --surface: #fff;
   --card: #fff;
   --soft: #f4f2fd;
@@ -13,10 +13,10 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --graphite:#18181c;
-  --on-brand:#fbfaff;   /* در :root[data-theme="dark"] مقدار #15131f */
+  --graphite: #18181c;
+  --on-brand: #fbfaff; /* در :root[data-theme="dark"] مقدار #15131f */
   --brand: #8b7be8;
-  --button:#FF5B1F;
+  --button: #ff5b1f;
   --surface: #12111a;
   --card: #1c1a28;
   --soft: #252236;
@@ -27,7 +27,7 @@
   color-scheme: dark;
 }
 @theme inline {
-  --color-bg:var(--graphite);
+  --color-bg: var(--graphite);
   --color-on-brand: var(--on-brand);
   --color-brand: var(--brand);
   --color-button: var(--button);
@@ -44,7 +44,7 @@ body {
   background: var(--surface);
   color: var(--fg);
 }
-.rail {
+/* .rail {
   display: flex;
   gap: 1rem;
   overflow-x: auto;
@@ -55,7 +55,37 @@ body {
 .rail > * {
   scroll-snap-align: start;
   flex: none;
+} */
+@layer components {
+  .rail {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-block: 0.5rem;
+  }
+  .rail > * {
+    scroll-snap-align: start;
+    flex: none;
+  }
 }
-html,body{overflow-x:clip}
-:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:.375rem}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+html,
+body {
+  overflow-x: clip;
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 0.375rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
