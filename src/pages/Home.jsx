@@ -263,7 +263,7 @@ export default function Home() {
         </div>
         <section>
           <Title icon={DiscountShape}>تخفیف‌دارها</Title>
-          <div className="rail">
+          <div className="rail py-10">
             {sale.map((p) => (
               <ProductCard key={p.id} p={p} />
             ))}

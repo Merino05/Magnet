@@ -9,12 +9,14 @@ const Home = lazy(() => import("../pages/Home")),
   Login = lazy(() => import("../pages/Login")),
   Profile = lazy(() => import("../pages/Profile")),
   NotFound = lazy(() => import("../pages/NotFound"));
+  const ProductDetail = lazy(() => import("../pages/ProductDetail"));
 export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="products" element={<Products />} />
+        <Route path="products/:slug" element={<ProductDetail />} />
         <Route path="cart" element={<Cart />} />
         <Route path="login" element={<Login />} />
         <Route path="about" element={<About />} />
