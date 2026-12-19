@@ -209,10 +209,12 @@ export default function ProductDetail() {
             </div>
             <button
               onClick={submit}
-              className={`${btn} flex h-11 flex-1 items-center justify-center gap-2 bg-button px-6 hover:font-bold text-white hover:bg-brand`}
+              className={`${btn} flex h-11 flex-1 items-center justify-center gap-2 bg-button px-3 sm:px-6 hover:font-bold text-white hover:bg-brand`}
             >
-              <ShoppingCart size={20} />
-              افزودن به سبد خرید
+              <ShoppingCart size={20} className="shrink-0" />
+              <span className="whitespace-nowrap text-xs sm:text-sm">
+                افزودن به سبد خرید
+              </span>
             </button>
             <button
               aria-label="افزودن به علاقه‌مندی"
