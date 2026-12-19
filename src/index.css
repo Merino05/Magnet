@@ -15,6 +15,9 @@
 :root[data-theme="dark"] {
   --graphite: #18181c;
   --on-brand: #fbfaff; /* در :root[data-theme="dark"] مقدار #15131f */
+  --hero-bg:#0b0a10;
+--hero-fg:#f4f2fd;
+--hero-accent:#c5b9f5;
   --brand: #8b7be8;
   --button: #ff5b1f;
   --surface: #12111a;
@@ -27,6 +30,9 @@
   color-scheme: dark;
 }
 @theme inline {
+  --color-hero-bg: var(--hero-bg);
+--color-hero-fg: var(--hero-fg);
+--color-hero-accent: var(--hero-accent);
   --color-bg: var(--graphite);
   --color-on-brand: var(--on-brand);
   --color-brand: var(--brand);

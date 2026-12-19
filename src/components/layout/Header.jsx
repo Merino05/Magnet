@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, useLocation,NavLink, useNavigate } from "react-router-dom";
 import {
   HamburgerMenu,
   SearchNormal1,
@@ -23,13 +23,21 @@ export default function Header({ onMenu, overlay = false }) {
     { count } = useCart(),
     { user, logout } = useAuth(),
     { theme, toggle } = useTheme(),
-    go = useNavigate();
+    go = useNavigate(),
+    loc = useLocation();
   const [q, setQ] = useState(""),
     term = useDebounce(q.trim());
   const scrolled = useScrolled(40);
   useEffect(() => {
     if (term) go(`/products?q=${encodeURIComponent(term)}`);
   }, [term]);
+    const match = (to) => {
+    const [path, qs] = to.split("?");
+    if (qs) return loc.pathname === path && loc.search.includes(qs);
+    return path === "/" ? loc.pathname === "/" : loc.pathname === path || loc.pathname.startsWith(path + "/");
+  };
+  const queryHit = s.menu.some((m) => m.to.includes("?") && match(m.to));
+  const isActive = (to) => match(to) && (to.includes("?") || !queryHit);
   const clear = overlay && !scrolled; // حالت شفاف روی بنر
   const btn = `grid size-10 place-items-center rounded-full ${clear ? "bg-white/15 text-white" : "bg-soft text-brand"}`;
   return (

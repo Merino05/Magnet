@@ -1,7 +1,9 @@
 import { API_ORIGIN } from "../config/env";
 export function mediaUrl(p) {
   if (!p) return null;
-  if (/^https?:\/\//i.test(p)) return p;
+  if (/^(https?:|data:|blob:)/i.test(p)) return p;
+  // مسیر مطلق دیگر (مثل /src/assets/... یا /assets/... از Vite) مدیای جنگو نیست
+  if (p.startsWith("/") && !p.startsWith("/media/")) return p;
   const path = p.replace(/^\/+/, "");
   return `${API_ORIGIN}/${path.startsWith("media/") ? path : `media/${path}`}`;
 }

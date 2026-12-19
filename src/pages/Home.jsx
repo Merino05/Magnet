@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import shoe from '../assets/shoes.png';
-
+import shoe from "../assets/shoes.png";
 
 import {
   ArrowLeft,
@@ -75,119 +74,106 @@ export default function Home() {
     <>
       <h1 className="sr-only">فروشگاه کفش</h1>
       {by("hero").map((b) => {
-  // جدا کردن آخرین کلمه تیتر برای دو رنگ شدن (بنفش روشن + نارنجی مثل TONIGHT, LIVE.)
-  const words = b.title?.trim().split(" ") ?? [];
-  const lastWord = words.length > 1 ? words.pop() : "";
-  const firstPart = words.join(" ");
-console.log("HERO BANNER:", b);           // ← اینجا درست
-  console.log("image_url:", b.imageUrl);
-  return (
-    <section
-      key={b.id}
-      className="relative overflow-hidden  bg-[#0b0a10] pt-48 pb-16 text-white md:pt-36 md:pb-20"
-    >
-      {/* نورهای پس‌زمینه (گرادیانت محیطی بنفش و نارنجی) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-[#8b7be8]/20 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -left-16 h-[420px] w-[420px] rounded-full bg-[#ff5a2c]/25 blur-[130px]"
-      />
-      {/* سایه ملایم بالای بنر برای خوانایی منوی بالای صفحه */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-black/70 to-transparent"
-      />
+        // جدا کردن آخرین کلمه تیتر برای دو رنگ شدن (بنفش روشن + نارنجی مثل TONIGHT, LIVE.)
+        const words = b.title?.trim().split(" ") ?? [];
+        const firstWord = words.length > 1 ? words.shift() : "";
+        const restPart = words.join(" ");
 
-      <div className="relative mx-auto grid max-w-[1180px] items-center gap-10 px-4 lg:grid-cols-12 xl:px-0">
-        {/* ستون متن و دکمه (سمت راست در فارسی) */}
-        <div className="z-10 text-right lg:col-span-7">
-          <h2 className="text-4xl font-black leading-[1.15] tracking-tight sm:text-6xl lg:text-7xl">
-            <span className="block text-[#c5b9f5]">{firstPart || b.title}</span>
-            {lastWord && (
-              <span className="mt-1 block text-[#ff5a2c]">{lastWord}.</span>
-            )}
-          </h2>
+        return (
+          <section
+            key={b.id}
+            className="relative overflow-hidden bg-[#0b0a10] pt-48 pb-0 text-white md:pt-36"
+          >
+            {/* نورهای پس‌زمینه (گرادیانت محیطی بنفش و نارنجی) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-[#8b7be8]/20 blur-[120px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/3 -left-16 h-[420px] w-[420px] rounded-full bg-[#ff5a2c]/25 blur-[130px]"
+            />
+            {/* سایه ملایم بالای بنر برای خوانایی منوی بالای صفحه */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-black/70 to-transparent"
+            />
 
-          <p className="mt-5 max-w-md text-sm leading-7 text-white/65 md:text-base">
-            {b.subtitle}
-          </p>
+            <div className="relative mx-auto grid max-w-[1180px] items-end gap-10 px-4 lg:grid-cols-12 xl:px-0">
+              {/* ستون متن و دکمه (سمت راست در فارسی) */}
+              <div className="z-10 self-center text-right lg:col-span-7 pb-16 md:pb-20">
+                <h2 className="text-4xl font-black leading-[1.15] tracking-tight sm:text-6xl lg:text-7xl">
+                  {firstWord && (
+                    <span className="text-[#ff5a2c]">{firstWord} </span>
+                  )}
+                  <span className="text-[#c5b9f5]">{restPart || b.title}</span>
+                </h2>
 
-          {/*باکس شیشه‌ای تیره  */}
-          <div className="mt-8 inline-flex flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur-md">
-            <Link
-              to={safeHref(b.link)}
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#ff5a2c] px-6 py-2.5 text-sm font-bold text-white shadow-[0_0_25px_rgba(255,90,44,0.4)] transition-transform duration-300 hover:scale-105"
-            >
-              {/* افکت رد شدن نور روی دکمه */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full -skew-x-12 bg-linear-to-r from-transparent via-white/35 to-transparent group-hover:translate-x-full group-hover:transition-transform group-hover:duration-700"
-              />
-              <span className="relative z-10">مشاهده محصولات</span>
-            </Link>
+                <p className="mt-5 max-w-md text-sm leading-7 text-white/65 md:text-base">
+                  {b.subtitle}
+                </p>
 
-            <div className="px-2 text-right">
-              <span className="block text-[11px] font-bold tracking-wider text-white/45">
-               {b.cardtitle}
-              </span>
-              <span className="text-xs font-medium text-white/85">
-            {b.description}
-              </span>
+                {/*باکس شیشه‌ای تیره  */}
+                <div className="mt-8 inline-flex flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur-md">
+                  <Link
+                    to={safeHref(b.link)}
+                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#ff5a2c] px-6 py-2.5 text-sm font-bold text-white shadow-[0_0_25px_rgba(255,90,44,0.4)] transition-transform duration-300 hover:scale-105"
+                  >
+                    {/* افکت رد شدن نور روی دکمه */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full -skew-x-12 bg-linear-to-r from-transparent via-white/35 to-transparent group-hover:translate-x-full group-hover:transition-transform group-hover:duration-700"
+                    />
+                    <span className="relative z-10">مشاهده محصولات</span>
+                  </Link>
+
+                  <div className="px-2 text-right">
+                    <span className="block text-[11px] font-bold tracking-wider text-white/45">
+                      {b.cardtitle}
+                    </span>
+                    <span className="text-xs font-medium text-white/85">
+                      {b.description}
+                    </span>
+                  </div>
+                </div>
+
+                {/* خط آمار/متن ظریف پایین مثل زیرنویس عکس */}
+                <div className="mt-8 max-w-sm">
+                  <div className="h-0.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div className="h-full w-1/3 rounded-full bg-[#ff5a2c]" />
+                  </div>
+                  <p className="mt-3 text-xs tracking-wide text-white/45">
+                    ارسال رایگان بالای ۲ میلیون • ۷ روز ضمانت تعویض سایز
+                  </p>
+                </div>
+              </div>
+
+              {/* ستون تصویر بنر (سمت چپ، محوشده در پس‌زمینه تیره) */}
+              <div className="relative flex items-end justify-center lg:col-span-5">
+                {b.imageUrl ? (
+                  <img
+                    src={b.imageUrl}
+                    alt={b.title}
+                    className="w-full max-w-md object-contain object-bottom lg:max-w-none"
+                  />
+                ) : (
+                  <ShoeArt className="w-full max-w-md -rotate-12 text-[#c5b9f5] drop-shadow-[0_25px_55px_rgba(255,90,44,0.3)]" />
+                )}
+              </div>
             </div>
-          </div>
-
-          {/* خط آمار/متن ظریف پایین مثل زیرنویس عکس */}
-          <div className="mt-8 max-w-sm">
-            <div className="h-0.5 w-full overflow-hidden rounded-full bg-white/10">
-              <div className="h-full w-1/3 rounded-full bg-[#ff5a2c]" />
-            </div>
-            <p className="mt-3 text-xs tracking-wide text-white/45">
-              ارسال رایگان بالای ۲ میلیون • ۷ روز ضمانت تعویض سایز
-            </p>
-          </div>
-        </div>
-
-        {/* ستون تصویر بنر (سمت چپ، محوشده در پس‌زمینه تیره) */}
-        <div className="relative flex min-h-[340px] items-center justify-center lg:col-span-5 lg:min-h-[480px]">
-          {b.imageUrl ? (
-            <div className="relative w-full max-w-md overflow-hidden rounded-3xl">
-              <img
-                src={b.imageUrl}
-                alt={b.title}
-                className="h-[380px] w-full object-cover object-center lg:h-[500px]"
-              />
-              {/* محو کردن لبه‌های تصویر داخل پس‌زمینه تیره */}
-              {/* <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0b0a10] via-transparent to-[#0b0a10]/30"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-linear-to-l from-[#0b0a10]/80 via-transparent to-transparent"
-              /> */}
-            </div>
-          ) : (
-            <ShoeArt className="w-full max-w-md -rotate-12 text-[#c5b9f5] drop-shadow-[0_25px_55px_rgba(255,90,44,0.3)]" />
-            
-          )}
-        </div>
-      </div>
-    </section>
-  );
-})}
+          </section>
+        );
+      })}
 
       <div className="mx-auto max-w-295 space-y-10 px-4 pt-10 xl:px-0">
-         <div className="rail md:grid md:grid-cols-3">
-        {by("tile").map((b) => (
-          <Banner key={b.id} b={b} className="h-40 w-72 " />
-        ))}
-      </div>
+        <div className="rail md:grid md:grid-cols-3">
+          {by("tile").map((b) => (
+            <Banner key={b.id} b={b} className="h-40 w-72 " />
+          ))}
+        </div>
         <section>
           <Title icon={Flash}>پرطرفدارهای جدید</Title>
-          <div className="rail">
+          <div className="rail py-10">
             {all.map((p) => (
               <ProductCard key={p.id} p={p} />
             ))}
@@ -214,9 +200,9 @@ console.log("HERO BANNER:", b);           // ← اینجا درست
                 className="flex items-center gap-2 rounded-full bg-button px-5 py-2 text-sm font-bold "
               >
                 <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-linear-to-r from-transparent to-transparent group-hover:translate-x-full group-hover:transition-transform group-hover:duration-700"
-              />
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-linear-to-r from-transparent to-transparent group-hover:translate-x-full group-hover:transition-transform group-hover:duration-700"
+                />
                 <ShoppingCart size={18} />
                 افزودن به سبد خرید
               </button>
@@ -283,12 +269,12 @@ console.log("HERO BANNER:", b);           // ← اینجا درست
             ))}
           </div>
         </section>
-        <section
-          aria-label="برندها"
-          className="rail justify-between "
-        >
+        <section aria-label="برندها" className="rail justify-between ">
           {content.data.brands.map((b) => (
-            <span key={b} className="text-xl font-black text-ink rounded-2xl bg-soft px-6 py-8">
+            <span
+              key={b}
+              className="text-xl font-black text-ink rounded-2xl bg-soft px-6 py-8"
+            >
               {b}
             </span>
           ))}
