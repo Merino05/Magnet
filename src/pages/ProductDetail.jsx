@@ -312,15 +312,7 @@ export default function ProductDetail() {
           </div>
         </section>
       )}
-      <div className="fixed inset-x-0 bottom-16 z-30 flex items-center justify-between gap-3 border-t border-line bg-card px-4 py-3 lg:hidden">
-        <b className="text-brand">{formatPrice(p.price)}</b>
-        <button
-          onClick={submit}
-          className={`${btn} bg-button px-6 py-2.5 text-sm font-bold text-on-brand`}
-        >
-          افزودن به سبد
-        </button>
-      </div>
+      
     </div>
   );
 }

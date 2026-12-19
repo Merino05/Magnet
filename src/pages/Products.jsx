@@ -215,7 +215,7 @@ export default function Products() {
               <p>محصولی با این فیلترها پیدا نشد.</p>
               <button
                 onClick={() => setSp({})}
-                className="rounded-full bg-brand px-5 py-2 text-sm font-bold text-on-brand active:translate-y-px"
+                className="rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white active:translate-y-px"
               >
                 پاک کردن فیلترها
               </button>

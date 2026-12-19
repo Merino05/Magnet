@@ -8,8 +8,9 @@ const Home = lazy(() => import("../pages/Home")),
   Cart = lazy(() => import("../pages/Cart")),
   Login = lazy(() => import("../pages/Login")),
   Profile = lazy(() => import("../pages/Profile")),
-  NotFound = lazy(() => import("../pages/NotFound"));
-  const ProductDetail = lazy(() => import("../pages/ProductDetail"));
+  NotFound = lazy(() => import("../pages/NotFound")),
+  Categories = lazy(() => import("../pages/Categories")),
+  ProductDetail = lazy(() => import("../pages/ProductDetail"));
 export default function AppRoutes() {
   return (
     <Routes>
@@ -17,6 +18,7 @@ export default function AppRoutes() {
         <Route index element={<Home />} />
         <Route path="products" element={<Products />} />
         <Route path="products/:slug" element={<ProductDetail />} />
+        <Route path="categories" element={<Categories />} />
         <Route path="cart" element={<Cart />} />
         <Route path="login" element={<Login />} />
         <Route path="about" element={<About />} />

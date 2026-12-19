@@ -5,6 +5,7 @@ export default {
   menu: [
     l("صفحه اصلی", "/"),
     l("محصولات", "/products"),
+    l("دسته بندی‌‌ها", "/categories"),
     l("تخفیف‌ها", "/products?sale=1"),
     l("وبلاگ", "/blog"),
     l("ارتباط با ما", "/contact"),

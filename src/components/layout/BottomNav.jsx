@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { Home2, Category, ShoppingCart, User } from "iconsax-reactjs";
 import { useCart } from "../../context/CartContext";
-export default function BottomNav({ onMenu }) {
+export default function BottomNav() {
   const { count } = useCart();
   const cls = ({ isActive }) =>
     `relative flex flex-1 flex-col items-center gap-1 py-2 ${isActive ? "text-brand font-bold" : "text-ink"}`;
@@ -26,13 +26,7 @@ export default function BottomNav({ onMenu }) {
       className="fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-card pb-[env(safe-area-inset-bottom)] text-[11px] shadow-card lg:hidden md:hidden"
     >
       {item("/", "خانه", Home2)}
-      <button
-        onClick={onMenu}
-        className="flex flex-1 flex-col items-center gap-1 py-2 text-ink"
-      >
-        <Category size={24} />
-        دسته‌ها
-      </button>
+      {item("/categories", "دسته‌ها", Category)}
       {item("/cart", "سبد خرید", ShoppingCart)}
       {item("/profile", "حساب من", User)}
     </nav>
