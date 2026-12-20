@@ -18,11 +18,14 @@ export default function Footer() {
   const { settings: s } = useSite();
   return (
     <footer className="mx-auto mt-16 max-w-[1224px] px-4 pb-6 text-xs text-ink">
-      <ul className="grid grid-cols-2 gap-4 rounded-t-3xl bg-soft p-6 text-center text-button font-bold text-brand md:grid-cols-5">
+      <ul className="mx-auto grid w-[90%] grid-cols-2 gap-4 rounded-t-3xl bg-soft p-6 text-center font-bold text-brand md:grid-cols-5">
         {s.features.map((f, i) => {
           const I = icons[i % 5];
           return (
-            <li key={f} className="flex flex-col items-center gap-2">
+            <li
+              key={f}
+              className="flex flex-col items-center gap-2 last:col-span-2 md:last:col-span-1"
+            >
               <I size={32} variant="Bulk" className="text-button/75" />
               {f}
             </li>
