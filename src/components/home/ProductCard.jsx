@@ -63,7 +63,7 @@ export default function ProductCard({ p, wide = false }) {
         <Link
           to={`/products/${p.slug}`}
           onClick={() => add(p)}
-          className="flex translate-y-1 items-center gap-1 rounded-full px-4 py-2 font-bold text-button opacity-90 transition-all duration-300 hover:bg-button hover:text-white group-hover:translate-y-0 group-hover:opacity-100"
+          className="flex translate-y-1 items-center gap-1 rounded-xl px-4 py-2 font-bold text-button opacity-90 transition-all duration-300 hover:bg-button hover:text-white group-hover:translate-y-0 group-hover:opacity-100"
         >
           <ShoppingCart size={16} />
           خرید محصول

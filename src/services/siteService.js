@@ -1,10 +1,12 @@
 import api from "./apiClient";
 import { withFallback } from "./withFallback";
+import { API_ORIGIN } from "../config/env";
 import { adapt, toPage } from "../utils/adapters";
 import site from "../data/siteConfig";
 import banners from "../data/mockBanners";
 import home from "../data/mockHome";
 import aboutPage from "../data/aboutPage";
+import blogPosts from "../data/mockBlog";
 export default {
   settings: async (signal) => ({
     ...site,
@@ -36,4 +38,25 @@ export default {
         () => banners,
       ),
     ).results,
+    posts: async (params, signal) => {
+    if (!API_ORIGIN) return adapt(blogPosts);
+    return toPage(
+      await withFallback(
+        () => api.get("/blog/", { params, signal }),
+        () => blogPosts,
+      ),
+    ).results;
+  },
+  postDetail: async (slug, signal) => {
+    const findMock = () =>
+      blogPosts.find((p) => p.slug === slug || String(p.id) === String(slug)) ||
+      null;
+    if (!API_ORIGIN) return adapt(findMock());
+    return adapt(
+      await withFallback(
+        () => api.get(`/blog/${encodeURIComponent(slug)}/`, { signal }),
+        findMock,
+      ),
+    );
+  },
 };

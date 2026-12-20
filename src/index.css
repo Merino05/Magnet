@@ -97,3 +97,168 @@ body {
     scroll-behavior: auto !important;
   }
 }
+/* ----------------------------------- */
+.magnet-cradle {
+  --cradle-size: 50px;
+  --cradle-speed: 1.2s;
+  --cradle-color: var(--button);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cradle-size);
+  height: var(--cradle-size);
+}
+
+.magnet-cradle__dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: 25%;
+  transform-origin: center top;
+}
+
+.magnet-cradle__dot::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 25%;
+  border-radius: 50%;
+  background-color: var(--cradle-color);
+}
+
+.magnet-cradle__dot:first-child {
+  animation: magnet-cradle-swing var(--cradle-speed) linear infinite;
+}
+
+.magnet-cradle__dot:last-child {
+  animation: magnet-cradle-swing2 var(--cradle-speed) linear infinite;
+}
+
+@keyframes magnet-cradle-swing {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: ease-out;
+  }
+  25% {
+    transform: rotate(70deg);
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: rotate(0deg);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes magnet-cradle-swing2 {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: linear;
+  }
+  50% {
+    transform: rotate(0deg);
+    animation-timing-function: ease-out;
+  }
+  75% {
+    transform: rotate(-70deg);
+    animation-timing-function: ease-in;
+  }
+}
+/* ----------------------- */
+/* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/tender-fireant-6
+   MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) */
+.magnet-blog-card {
+  height: 360px;
+  background: var(--soft);
+  padding: 14px;
+  border-radius: 0.75rem; /* xl */
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.magnet-blog-card__wrapper {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.magnet-blog-card__image {
+  width: 100%;
+  height: 215px;
+  flex-shrink: 0;
+  border-radius: 0.75rem; /* xl */
+  overflow: hidden;
+  background: var(--card);
+  transition: all 0.3s ease;
+}
+
+.magnet-blog-card__content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.magnet-blog-card__btn {
+  margin-top: 16px;
+  width: 100%;
+  height: 40px;
+  flex-shrink: 0;
+  background-color: var(--graphite);
+  border: none;
+  border-radius: 0.75rem; /* xl به جای rounded-full */
+  color: #ffffff;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.magnet-blog-card:hover {
+  background: var(--card);
+  border-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  box-shadow: var(--shadow);
+}
+
+.magnet-blog-card:hover .magnet-blog-card__image {
+  height: 145px;
+}
+
+.magnet-blog-card:hover .magnet-blog-card__btn {
+  margin-top: 0;
+}
+
+.magnet-blog-card__btn:hover {
+  background-color: var(--button);
+  color: #ffffff;
+}
+
+.magnet-blog-card__tag {
+  position: absolute;
+  left: 22px;
+  top: 22px;
+  padding: 5px 12px;
+  border-radius: 0.75rem; /* xl */
+  background-color: var(--button);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* در موبایل (بدون هاور) دکمه همیشه قابل دسترس بماند */
+@media (hover: none) {
+  .magnet-blog-card__image {
+    height: 155px;
+  }
+  .magnet-blog-card__btn {
+    margin-top: 0;
+  }
+}

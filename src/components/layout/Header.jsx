@@ -101,7 +101,7 @@ export default function Header({ onMenu, overlay = false }) {
         <form
           role="search"
           onSubmit={onSearch}
-          className={`order-last col-span-3 flex h-11 items-center gap-2 rounded-full border px-4 transition-colors lg:order-none lg:ms-auto lg:w-64 ${
+          className={`order-last col-span-3 flex h-11 items-center gap-2 rounded-xl border px-4 transition-colors lg:order-0 lg:ms-auto lg:w-64 ${
             clear
               ? "border-white/30 bg-white/10 text-white focus-within:border-white"
               : "border-line bg-card focus-within:border-brand"

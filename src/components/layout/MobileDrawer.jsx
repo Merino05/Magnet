@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { CloseCircle, ArrowDown2, Call } from "iconsax-reactjs";
+import { Add, ArrowDown2, Call } from "iconsax-reactjs";
 import { CatIcon, Groups } from "./MegaMenu";
 export default function MobileDrawer({
   open,
@@ -21,7 +21,10 @@ export default function MobileDrawer({
   }, [open]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 lg:hidden " onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 bg-black/50 lg:hidden "
+      onClick={onClose}
+    >
       <div
         role="dialog"
         aria-modal="true"
@@ -32,10 +35,15 @@ export default function MobileDrawer({
         }}
         className="h-full w-[85%] max-w-sm overflow-y-auto bg-card p-4 pb-24 text-sm"
       >
-        <div className="mb-4 flex justify-between">
-          <b className="text-brand">{s.name}</b>
-          <button autoFocus aria-label="بستن" onClick={onClose}>
-            <CloseCircle size={26} />
+        <div className="mb-5 flex items-center justify-between border-b border-line pb-3">
+          <b className="text-base font-black text-brand">{s.name}</b>
+          <button
+            autoFocus
+            aria-label="بستن"
+            onClick={onClose}
+            className="grid size-9 place-items-center rounded-full bg-soft text-ink transition-all duration-200 hover:bg-button/15 hover:text-button active:scale-95"
+          >
+            <Add size={22} className="rotate-45" />
           </button>
         </div>
         <h2 className="mb-1 text-xs text-ink">دسته‌بندی‌ها</h2>
