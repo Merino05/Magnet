@@ -79,7 +79,7 @@ export default function Categories() {
     c.imageUrl || c.image || c.thumbnail || FALLBACK_IMAGES[c.icon] || accImg;
 
   return (
-    <div className="mx-auto max-w-[1180px] space-y-6 px-3 py-5 pb-28 sm:px-4 lg:py-8 lg:pb-14 xl:px-0">
+    <div className="mx-auto max-w-295 space-y-6 px-3 py-5 pb-28 sm:px-4 lg:py-8 lg:pb-14 xl:px-0">
       {/* هدر و جستجوی سریع */}
       <header className="flex flex-col gap-4 border-b border-line pb-5 md:flex-row md:items-end md:justify-between">
         <div>

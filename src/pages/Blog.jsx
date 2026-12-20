@@ -56,7 +56,7 @@ export default function Blog() {
     );
 
   return (
-    <div className="mx-auto max-w-[1180px] space-y-10 px-4 py-8 pb-24 xl:px-0">
+    <div className="mx-auto max-w-295 space-y-10 px-4 py-8 pb-24 xl:px-0">
       {/* مسیر صفحه و هدر */}
       <header className="space-y-4">
         <nav aria-label="مسیر صفحه" className="text-xs text-ink">

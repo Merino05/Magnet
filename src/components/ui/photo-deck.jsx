@@ -175,7 +175,7 @@ export function PhotoDeck({
           {heading}
         </span>
 
-        <div className="min-h-[210px]">
+        <div className="min-h-52.5">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={order[0]}
@@ -293,7 +293,7 @@ export function PhotoDeck({
               aria-label="محصول قبلی"
               className="grid size-11 place-items-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
             >
-              <ArrowRight className="size-[18px]" strokeWidth={1.8} />
+              <ArrowRight className="size-4.5" strokeWidth={1.8} />
             </button>
             <button
               type="button"
@@ -301,7 +301,7 @@ export function PhotoDeck({
               aria-label="محصول بعدی"
               className="grid size-11 place-items-center rounded-xl bg-brand text-white transition-colors hover:bg-button"
             >
-              <ArrowLeft className="size-[18px]" strokeWidth={1.8} />
+              <ArrowLeft className="size-4.5" strokeWidth={1.8} />
             </button>
           </div>
         </div>
@@ -310,7 +310,7 @@ export function PhotoDeck({
       {/* ستون دک کارت‌ها */}
       <div
         dir="ltr"
-        className="relative z-10 mx-auto my-4 aspect-[4/5] w-full max-w-[320px] select-none"
+        className="relative z-10 mx-auto my-4 aspect-4/5 w-full max-w-[320px] select-none"
       >
         {visible
           .slice()

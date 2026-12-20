@@ -17,7 +17,7 @@ const icons = [ShieldTick, Card, Headphone, Refresh2, TruckFast];
 export default function Footer() {
   const { settings: s } = useSite();
   return (
-    <footer className="mx-auto mt-16 max-w-[1224px] px-4 pb-6 text-xs text-ink">
+    <footer className="mx-auto mt-16 max-w-306 px-4 pb-6 text-xs text-ink">
       <ul className="mx-auto grid w-[90%] grid-cols-2 gap-4 rounded-t-3xl bg-soft p-6 text-center font-bold text-brand md:grid-cols-5">
         {s.features.map((f, i) => {
           const I = icons[i % 5];

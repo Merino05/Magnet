@@ -84,7 +84,7 @@ export default function Products() {
     (f.min || f.max) && ["بازه‌ی قیمت", { min: "", max: "" }],
   ].filter(Boolean);
   return (
-    <div className="mx-auto max-w-[1180px] px-4 py-8 xl:px-0">
+    <div className="mx-auto max-w-295 px-4 py-8 xl:px-0">
       <nav aria-label="مسیر صفحه" className="mb-2 text-xs text-ink">
         <Link to="/" className="hover:text-brand">
           خانه

@@ -165,7 +165,7 @@ export default function Header({ onMenu, overlay = false }) {
         </div>
       </div>
       <div
-        className={`mx-auto mb-3 hidden max-w-[1180px] items-center justify-between rounded-xl px-3 py-2 text-xs text-white transition-colors duration-300 lg:flex ${clear ? "bg-white/15 backdrop-blur" : "bg-brand"}`}
+        className={`mx-auto mb-3 hidden max-w-295 items-center justify-between rounded-xl px-3 py-2 text-xs text-white transition-colors duration-300 lg:flex ${clear ? "bg-white/15 backdrop-blur" : "bg-brand"}`}
       >
         <MegaMenu categories={categories} />
         <a

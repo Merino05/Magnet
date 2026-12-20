@@ -61,7 +61,7 @@ export default function BlogDetail() {
   };
 
   return (
-    <div className="mx-auto max-w-[1180px] space-y-12 px-4 py-8 pb-24 xl:px-0">
+    <div className="mx-auto max-w-295 space-y-12 px-4 py-8 pb-24 xl:px-0">
       <article className="mx-auto max-w-3xl space-y-6">
         <nav aria-label="مسیر صفحه" className="text-xs text-ink">
           <Link to="/" className="hover:text-brand">
@@ -130,7 +130,7 @@ export default function BlogDetail() {
             <img
               src={post.imageUrl}
               alt={post.title}
-              className="max-h-[440px] w-full object-cover"
+              className="max-h-110 w-full object-cover"
             />
           </div>
         )}
